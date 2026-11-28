@@ -1,0 +1,2 @@
+## Dudas
+-En el enum Effort estoy asignando un color a cada nivel de esfuerzo, pero la IA me dijo que no deberia llamar a Compose dentro de la capa de modelo, que estas son dos capas separadas. Como hago eso
