@@ -8,6 +8,7 @@ import androidx.navigation.compose.rememberNavController
 import com.kevin.calinexo.ui.component.LoginPath
 import com.kevin.calinexo.ui.component.MyScaffold
 import com.kevin.calinexo.ui.component.NavGraph
+import com.kevin.calinexo.ui.paraExamen.ParaExamenApp
 
 
 class MainActivity : ComponentActivity() {
@@ -21,6 +22,9 @@ class MainActivity : ComponentActivity() {
                 onLoginClick = {myNavGraphController.navigate(LoginPath)},
                 screen = {NavGraph(myNavGraphController)}
             )
+
+            //ParaExamenApp()
+
         }
     }
 }

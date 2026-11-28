@@ -8,13 +8,14 @@ import kotlinx.coroutines.flow.update
 data class FormExampleScreenUIState(
     val name: String = "",
     val isExpanded: Boolean = false,
-    val selectedTipe: Tipe = Tipe.TIPE1
+    val selectedTipe: Tipe = Tipe.TIPE1,
+    val createdModel: ModelExample? = null
 )
 
 class FormExampleScreenVM : ViewModel() {
+
     private val _uiState = MutableStateFlow(FormExampleScreenUIState())
     val uiState = _uiState.asStateFlow()
-
 
     fun onNameChange(text: String) {
         _uiState.update {
@@ -40,7 +41,17 @@ class FormExampleScreenVM : ViewModel() {
         }
     }
 
-    fun create(){
-        //LLamo a la funcion de crear un nuevo modelo que tendria en el seeder
+    fun create(): Boolean {
+
+        if (_uiState.value.name.isBlank()) {
+            return false
+        }
+
+        SeederExample.crear(
+            nombre = _uiState.value.name,
+            tipo = _uiState.value.selectedTipe
+        )
+
+        return true
     }
 }
