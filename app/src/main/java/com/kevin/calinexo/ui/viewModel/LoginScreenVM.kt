@@ -26,11 +26,19 @@ class LoginScreenVM : ViewModel(){
     }
 
     fun onMailTextChange(mail: String){
-
+        _uiState.update {
+            it.copy(
+                mailText = mail
+            )
+        }
     }
 
-    fun onPassTextChange(mail: String){
-
+    fun onPassTextChange(pass: String){
+        _uiState.update {
+            it.copy(
+                passText = pass
+            )
+        }
     }
 
 

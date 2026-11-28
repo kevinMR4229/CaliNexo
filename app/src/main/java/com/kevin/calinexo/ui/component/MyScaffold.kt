@@ -12,7 +12,7 @@ import com.kevin.calinexo.ui.theme.CalinexoTheme
 import com.kevin.testapplication.R
 
 @Composable
-fun MyScaffold(screen: @Composable () -> Unit) {
+fun MyScaffold(onLoginClick: () -> Unit, screen: @Composable () -> Unit) {
     CalinexoTheme() {
         Scaffold(
             modifier = Modifier.fillMaxSize(),
@@ -21,6 +21,7 @@ fun MyScaffold(screen: @Composable () -> Unit) {
                     modifier = Modifier.statusBarsPadding()
                 ) {
                     MyTopBar(
+                        onClick = onLoginClick,
                         data = MyTopBarData(
                             logo = R.drawable.logo_mejorado,
                             nombre = "CaliNexo"

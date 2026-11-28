@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -33,6 +34,7 @@ data class MyTopBarData(
 
 @Composable
 fun MyTopBar(
+    onClick: () -> Unit,
     data: MyTopBarData,
     modifier: Modifier = Modifier
 ) {
@@ -71,12 +73,18 @@ fun MyTopBar(
                 modifier = Modifier.weight(1f)
             )
 
-            Icon(
-                painter = painterResource(R.drawable.account_icon),
-                contentDescription = "Perfil",
-                tint = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.size(28.dp)
-            )
+            IconButton(
+                onClick = onClick
+            ){
+                Icon(
+                    painter = painterResource(R.drawable.account_icon),
+                    contentDescription = "Perfil",
+                    tint = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.size(28.dp)
+
+                )
+            }
+
         }
 
         HorizontalDivider(
@@ -92,6 +100,7 @@ fun MyTopBar(
 fun headerPreview() {
     CalinexoTheme() {
         MyTopBar(
+            onClick = {},
             data = MyTopBarData(
                 logo = R.drawable.logo_mejorado,
                 nombre = "CaliNexo"

@@ -13,7 +13,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.Text
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -33,7 +32,7 @@ import com.kevin.calinexo.ui.component.MyButtonData
 import com.kevin.calinexo.ui.viewModel.LoginScreenVM
 
 @Composable
-fun LoginPage(
+fun LoginScreen(
     modifier: Modifier = Modifier,
     vm: LoginScreenVM = viewModel()
 ) {
@@ -164,12 +163,12 @@ fun LoginPage(
 
 @Preview
 @Composable
-fun LoginPagePreview(){
+fun LoginScreenPreview(){
     CalinexoTheme() {
         Surface(
             color = MaterialTheme.colorScheme.background
         ){
-            LoginPage()
+            LoginScreen()
         }
 
     }
