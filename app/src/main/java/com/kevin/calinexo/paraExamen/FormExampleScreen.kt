@@ -1,4 +1,4 @@
-package com.kevin.calinexo.ui.paraExamen
+package com.kevin.calinexo.paraExamen
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

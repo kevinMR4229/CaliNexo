@@ -1,4 +1,4 @@
-package com.kevin.calinexo.ui.paraExamen
+package com.kevin.calinexo.paraExamen
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
