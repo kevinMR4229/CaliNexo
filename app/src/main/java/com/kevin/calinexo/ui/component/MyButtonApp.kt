@@ -19,15 +19,16 @@ import androidx.compose.ui.unit.sp
 import com.kevin.calinexo.ui.theme.CalinexoTheme
 import com.kevin.testapplication.R
 
-data class ButtonData(
+data class MyButtonData(
     val text: String,
     val initIcon: Int? = null,
     val endIcon: Int? = null
 )
 
 @Composable
-fun ButtonApp(
-    data: ButtonData,
+fun MyButton(
+    onClick: () -> Unit,
+    data: MyButtonData,
     modifier: Modifier = Modifier
 ) {
 
@@ -78,10 +79,11 @@ fun ButtonApp(
 
 @Preview
 @Composable
-fun ButtonAppPreview() {
+fun MyButtonPreview() {
     CalinexoTheme() {
-        ButtonApp(
-            data = ButtonData(
+        MyButton(
+            onClick = {},
+            data = MyButtonData(
                 text = "Entrar",
                 endIcon = R.drawable.arrow_back
             )

@@ -10,8 +10,8 @@ import kotlinx.coroutines.flow.update
 
 data class ExerciseScreenUIState(
     val filter: String = "",
-    val levels: List<DifficultyLevel> = DifficultyLevel.entries,
-    val selectedLevel: DifficultyLevel = DifficultyLevel.BEGINNER,
+    val levels: List<String> = DifficultyLevel.getStringList(),
+    val selectedLevel: String = DifficultyLevel.BEGINNER.displayName,
     val exercises: List<Exercise> = emptyList()
 )
 
@@ -25,7 +25,7 @@ class ExerciseScreenVM : ViewModel() {
         _uiState.value = _uiState.value.copy(
             exercises = Seeder.getAllExercises()
                 .filter { exercise ->
-                    exercise.difficulty == _uiState.value.selectedLevel
+                    exercise.difficulty.displayName.equals(_uiState.value.selectedLevel)
                 }
         )
     }
@@ -40,7 +40,7 @@ class ExerciseScreenVM : ViewModel() {
 
     }
 
-    fun onLevelSelected(level: DifficultyLevel) {
+    fun onLevelSelected(level: String) {
 
         _uiState.update {
             it.copy(

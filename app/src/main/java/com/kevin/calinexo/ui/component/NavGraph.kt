@@ -8,6 +8,7 @@ import androidx.navigation.toRoute
 import com.kevin.calinexo.ui.page.ExerciseDetailScreen
 import com.kevin.calinexo.ui.page.ExerciseScreen
 import kotlinx.serialization.Serializable
+import com.kevin.calinexo.ui.component.ListPath
 
 
 @Serializable
@@ -23,7 +24,7 @@ fun NavGraph(nav: NavHostController) {
 
     NavHost(
         navController = nav,
-        startDestination = com.kevin.calinexo.ui.component.ListPath
+        startDestination = ListPath
     ){
         composable <ListPath>{
             ExerciseScreen(onCardClick = {

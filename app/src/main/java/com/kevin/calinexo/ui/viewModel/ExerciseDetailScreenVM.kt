@@ -26,7 +26,7 @@ class ExerciseDetailScreenVM : ViewModel() {
         )
     }
 
-    fun onEnter(){
+    fun onEnterClick(){
 
     }
 }

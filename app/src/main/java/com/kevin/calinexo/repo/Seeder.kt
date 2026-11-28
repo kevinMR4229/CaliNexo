@@ -95,9 +95,9 @@ object Seeder {
     }
 
 
-    fun getExercisesFilterNameLevel(filter: String, level: DifficultyLevel): List<Exercise> {
+    fun getExercisesFilterNameLevel(filter: String, level: String): List<Exercise> {
         return exercises.filter { exercise ->
-            exercise.name.contains(filter, ignoreCase = true) && exercise.difficulty == level
+            exercise.name.contains(filter, ignoreCase = true) && exercise.difficulty.displayName.contains(level)
         }
     }
 

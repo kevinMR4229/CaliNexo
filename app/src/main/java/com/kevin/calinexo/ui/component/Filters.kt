@@ -11,9 +11,9 @@ import androidx.compose.ui.unit.dp
 import com.kevin.calinexo.model.DifficultyLevel
 
 data class FiltersData(
-    val levels: List<DifficultyLevel>,
-    val selectedLevel: DifficultyLevel,
-    val onLevelSelected: (DifficultyLevel) -> Unit
+    val filters: List<String>,
+    val selectedFilter: String,
+    val onFilterSelected: (String) -> Unit
 )
 
 @Composable
@@ -29,15 +29,15 @@ fun Filters(
         )
     ) {
 
-        for (level in data.levels) {
+        for (level in data.filters) {
 
             FilterCategory(
                 data = FilterCategoryData(
-                    level = level,
-                    selected = level == data.selectedLevel
+                    filter = level,
+                    selected = level.equals(data.selectedFilter)
                 ),
                 onClick = {
-                    data.onLevelSelected(level)
+                    data.onFilterSelected(level)
                 }
             )
         }
@@ -50,9 +50,9 @@ fun FiltersPreview() {
 
     Filters(
         data = FiltersData(
-            levels = DifficultyLevel.entries,
-            selectedLevel = DifficultyLevel.BEGINNER,
-            onLevelSelected = {}
+            filters = DifficultyLevel.getStringList(),
+            selectedFilter = DifficultyLevel.BEGINNER.displayName,
+            onFilterSelected = {}
         )
     )
 }

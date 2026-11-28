@@ -5,4 +5,12 @@ enum class DifficultyLevel(val displayName: String) {
     INTERMEDIATE("Intermedio"),
     ADVANCED("Avanzado"),
     PRO("Pro");
+
+    companion object {
+        fun getStringList(): List<String>{
+            return DifficultyLevel.entries.map { it.displayName }
+        }
+    }
 }
+
+

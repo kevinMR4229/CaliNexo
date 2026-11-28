@@ -1,3 +1,14 @@
 <resources>
     <string name="app_name">CaliNexo</string>
+    <string name="AppName">CALINEXO</string>
+    <string name="LoginMessage">Domina tu cuerpo - Forja tu nivel</string>
+    <string name="login">LOGIN</string>
+    <string name="correo">CORREO</string>
+    <string name="SearchBarPlaceHolder">Buscar Ejercicio</string>
+    <string name="MailPlaceHolder">ejemplo@correo.com</string>
+    <string name="contrasenia">CONTRASEÑA</string>
+    <string name="ContraseniaPlaceHolder">· · · · · · · · ·</string>
+    <string name="LoginButtonText">ENTRAR A ENTRENAR</string>
+    <string name="LoginCheckField">Recordarme</string>
+    <string name="LoginContraseniaOlvidada">¿Olvidaste contraseña?</string>
 </resources>

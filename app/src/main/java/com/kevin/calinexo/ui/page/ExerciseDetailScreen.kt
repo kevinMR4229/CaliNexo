@@ -15,8 +15,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.kevin.calinexo.ui.component.ButtonApp
-import com.kevin.calinexo.ui.component.ButtonData
+import com.kevin.calinexo.ui.component.MyButton
+import com.kevin.calinexo.ui.component.MyButtonData
 import com.kevin.calinexo.ui.component.MediaCard
 import com.kevin.calinexo.ui.component.MediaCardData
 import com.kevin.calinexo.ui.component.InstructionStepZone
@@ -133,8 +133,9 @@ fun ExerciseDetailScreen(
                     modifier = Modifier.height(16.dp)
                 )
 
-                ButtonApp(
-                    data = ButtonData(
+                MyButton(
+                    onClick = vm::onEnterClick,
+                    data = MyButtonData(
                         text = "Entrar",
                         endIcon = R.drawable.arrow_back
                     )

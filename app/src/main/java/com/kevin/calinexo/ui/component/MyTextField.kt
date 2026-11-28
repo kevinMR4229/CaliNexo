@@ -11,19 +11,22 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.kevin.calinexo.ui.theme.CalinexoTheme
 import com.kevin.testapplication.R
 
-data class SearchBarData(
+data class MyTextFieldData(
     val icon: Int,
     val text: String,
+    val placeHolder: String,
     val onTextChange: (String) -> Unit
 )
 
 @Composable
-fun SearchBar(
-    data: SearchBarData,
+fun MyTextField(
+    data: MyTextFieldData,
     modifier: Modifier = Modifier
 ) {
 
@@ -53,7 +56,7 @@ fun SearchBar(
         ),
 
         placeholder = {
-            Text("Buscar Ejercicio")
+            Text(data.placeHolder)
         },
 
         leadingIcon = {
@@ -69,13 +72,17 @@ fun SearchBar(
 
 @Preview
 @Composable
-fun SearchBarPreview() {
+fun MyTextFieldPreview() {
 
-    SearchBar(
-        data = SearchBarData(
-            icon = R.drawable.search,
-            text = "",
-            onTextChange = {}
+    CalinexoTheme() {
+        MyTextField(
+            data = MyTextFieldData(
+                icon = R.drawable.search,
+                text = "",
+                placeHolder = stringResource(R.string.SearchBarPlaceHolder),
+                onTextChange = {}
+            )
         )
-    )
+    }
+
 }

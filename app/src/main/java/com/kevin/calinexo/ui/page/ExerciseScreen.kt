@@ -18,6 +18,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -26,8 +27,8 @@ import com.kevin.calinexo.ui.component.HorizontalCard
 import com.kevin.calinexo.ui.component.HorizontalCardData
 import com.kevin.calinexo.ui.component.Filters
 import com.kevin.calinexo.ui.component.FiltersData
-import com.kevin.calinexo.ui.component.SearchBar
-import com.kevin.calinexo.ui.component.SearchBarData
+import com.kevin.calinexo.ui.component.MyTextField
+import com.kevin.calinexo.ui.component.MyTextFieldData
 import com.kevin.calinexo.ui.theme.AdvancedLevel
 import com.kevin.calinexo.ui.theme.BeginnerLevel
 import com.kevin.calinexo.ui.theme.CalinexoTheme
@@ -58,10 +59,11 @@ fun ExerciseScreen(
 
         //Barra de busqueda
 
-        SearchBar(
-            data = SearchBarData(
+        MyTextField(
+            data = MyTextFieldData(
                 icon = R.drawable.search,
                 text = state.value.filter,
+                placeHolder = stringResource(R.string.SearchBarPlaceHolder),
                 onTextChange = vm::onFilterChange
             )
         )
@@ -89,9 +91,9 @@ fun ExerciseScreen(
 
                 Filters(
                     data = FiltersData(
-                        levels = state.value.levels,
-                        selectedLevel = state.value.selectedLevel,
-                        onLevelSelected = vm::onLevelSelected
+                        filters = state.value.levels,
+                        selectedFilter = state.value.selectedLevel,
+                        onFilterSelected = vm::onLevelSelected
                     )
                 )
             }

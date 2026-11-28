@@ -6,10 +6,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.kevin.calinexo.model.DifficultyLevel
 
 data class FilterCategoryData(
-    val level: DifficultyLevel,
+    val filter: String,
     val selected: Boolean
 )
 
@@ -22,7 +21,7 @@ fun FilterCategory(
 
     InfoChip(
         data = InfoChipData(
-            text = data.level.displayName,
+            text = data.filter,
             textColor =
                 if (data.selected) {
                     MaterialTheme.colorScheme.onPrimary
