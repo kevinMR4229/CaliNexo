@@ -1,5 +1,6 @@
 package com.kevin.calinexo.ui.component
 
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -42,7 +43,7 @@ fun MyBottomBar(modifier: Modifier = Modifier) {
             BottomNavItem(
                 data = BottomNavItemData(
                     icon = R.drawable.home,
-                    text = "Inicio",
+                    text = stringResource(R.string.nav_home),
                     selected = true,
                     onClick = {}
                 ))
@@ -54,7 +55,7 @@ fun MyBottomBar(modifier: Modifier = Modifier) {
             BottomNavItem(
                 data = BottomNavItemData(
                     icon = R.drawable.trending_up,
-                    text = "Progreso",
+                    text = stringResource(R.string.nav_progress),
                     selected = true,
                     onClick = {}
                 ))
@@ -66,7 +67,7 @@ fun MyBottomBar(modifier: Modifier = Modifier) {
             BottomNavItem(
                 data = BottomNavItemData(
                     icon = R.drawable.exercise,
-                    text = "Ejercicios",
+                    text = stringResource(R.string.nav_exercises),
                     selected = true,
                     onClick = {}
                 ))
@@ -78,7 +79,7 @@ fun MyBottomBar(modifier: Modifier = Modifier) {
             BottomNavItem(
                 data = BottomNavItemData(
                     icon = R.drawable.location_on,
-                    text = "Parques",
+                    text = stringResource(R.string.nav_parks),
                     selected = true,
                     onClick = {}
                 ))

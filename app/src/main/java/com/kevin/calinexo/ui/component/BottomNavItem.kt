@@ -1,5 +1,6 @@
 package com.kevin.calinexo.ui.component
 
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -62,7 +63,7 @@ fun BottomNavItemPreview() {
         BottomNavItem(
             data = BottomNavItemData(
                 icon = R.drawable.home,
-                text = "Inicio",
+                text = stringResource(R.string.nav_home),
                 selected = true,
                 onClick = {}
             )

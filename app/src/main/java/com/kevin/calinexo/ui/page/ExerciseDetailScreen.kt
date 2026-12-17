@@ -1,9 +1,11 @@
 package com.kevin.calinexo.ui.page
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
@@ -19,16 +21,19 @@ import com.kevin.calinexo.ui.component.MyButton
 import com.kevin.calinexo.ui.component.MyButtonData
 import com.kevin.calinexo.ui.component.MediaCard
 import com.kevin.calinexo.ui.component.MediaCardData
-import com.kevin.calinexo.ui.component.InstructionStepZone
-import com.kevin.calinexo.ui.component.MuscleGroupSection
-import com.kevin.calinexo.ui.component.MuscleGroupSectionData
 import com.kevin.calinexo.ui.component.PageTitleData
-import com.kevin.calinexo.ui.component.pageTitle
+import com.kevin.calinexo.ui.component.PageTitle
 import com.kevin.calinexo.ui.theme.CalinexoTheme
 import com.kevin.calinexo.ui.viewModel.ExerciseDetailScreenVM
 import com.kevin.testapplication.R
 import androidx.compose.material3.Surface
+import androidx.compose.ui.res.stringResource
 import com.kevin.calinexo.model.DifficultyLevel
+import com.kevin.calinexo.model.Effort
+import com.kevin.calinexo.ui.component.InfoChip
+import com.kevin.calinexo.ui.component.InfoChipData
+import com.kevin.calinexo.ui.component.InstructionStepCard
+import com.kevin.calinexo.ui.component.InstructionStepCardData
 import com.kevin.calinexo.ui.theme.AdvancedLevel
 import com.kevin.calinexo.ui.theme.BeginnerLevel
 import com.kevin.calinexo.ui.theme.IntermediateLevel
@@ -57,9 +62,9 @@ fun ExerciseDetailScreen(
             modifier = modifier
                 .padding(horizontal = 15.dp)
         ) {
-            pageTitle(
+            PageTitle(
                 data = PageTitleData(
-                    pageTittle = exercise.name,
+                    pageTittle = stringResource(exercise.nameRes),
                     arrowBack = R.drawable.arrow_back,
                     heart = R.drawable.ic_favorite_border,
                     onIconoIzq = {},
@@ -79,7 +84,7 @@ fun ExerciseDetailScreen(
                 MediaCard(
                     data = MediaCardData(
                         image = exercise.image,
-                        level = exercise.difficulty.displayName,
+                        level = stringResource(exercise.difficulty.displayNameRes),
                         chipColor = when (exercise.difficulty) {
                             DifficultyLevel.BEGINNER ->
                                 BeginnerLevel
@@ -100,14 +105,47 @@ fun ExerciseDetailScreen(
                     modifier = Modifier.height(16.dp)
                 )
 
-                MuscleGroupSection(
-                    data = MuscleGroupSectionData(
-                        title = "Musculos Principales",
-                        muscles = exercise.muscles
-                    ),
-                    modifier = Modifier
-                        .padding(top = 5.dp)
-                )
+                val muscles = exercise.muscles
+
+                Column(
+                    modifier = modifier
+                ) {
+
+                    Text(
+                        text = stringResource(R.string.MuscleGroupTittle),
+                        color = MaterialTheme.colorScheme.onSurface,
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+
+                    Spacer(
+                        modifier = Modifier.height(4.dp)
+                    )
+
+                    Row {
+
+                        for (muscle in muscles) {
+
+                            InfoChip(
+                                data = InfoChipData(
+                                    text = stringResource(muscle.nameRes),
+                                    textColor = MaterialTheme.colorScheme.onSurface,
+                                    boxColor = MaterialTheme.colorScheme.surfaceContainer,
+                                    icon = R.drawable.full_circle_24,
+                                    iconColor = when (muscle.effort) {
+                                        Effort.LOW -> BeginnerLevel
+                                        Effort.MEDIUM -> IntermediateLevel
+                                        Effort.HIGH -> AdvancedLevel
+                                    },
+                                    roundedCorner = 20
+                                )
+                            )
+
+                            Spacer(
+                                modifier = Modifier.width(4.dp)
+                            )
+                        }
+                    }
+                }
 
                 Spacer(
                     modifier = Modifier.height(20.dp)
@@ -115,7 +153,7 @@ fun ExerciseDetailScreen(
 
                 Text(
                     modifier = Modifier,
-                    text = "Como realizarlo",
+                    text = stringResource(R.string.InstructionZoneTittle),
                     color = MaterialTheme.colorScheme.onSurface,
                     style = MaterialTheme.typography.bodyMedium
                 )
@@ -124,9 +162,27 @@ fun ExerciseDetailScreen(
                     modifier = Modifier.height(16.dp)
                 )
 
-                InstructionStepZone(
-                    data = exercise.instructions
-                )
+                val instructions = exercise.instructions
+
+                Column(
+                    modifier = modifier
+                ) {
+
+                    for ((index, instruction) in instructions.withIndex()) {
+
+                        InstructionStepCard(
+                            data = InstructionStepCardData(
+                                stepNumber = index + 1,
+                                title = stringResource(instruction.titleRes),
+                                description = stringResource(instruction.textRes)
+                            )
+                        )
+
+                        Spacer(
+                            modifier = Modifier.height(10.dp)
+                        )
+                    }
+                }
 
 
                 Spacer(
@@ -136,7 +192,7 @@ fun ExerciseDetailScreen(
                 MyButton(
                     onClick = vm::onEnterClick,
                     data = MyButtonData(
-                        text = "Entrar",
+                        text = stringResource(R.string.DetailScreenButtonText),
                         endIcon = R.drawable.arrow_back
                     )
                 )

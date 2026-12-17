@@ -1,16 +1,11 @@
 package com.kevin.calinexo.model
 
-enum class DifficultyLevel(val displayName: String) {
-    BEGINNER("Principiante"),
-    INTERMEDIATE("Intermedio"),
-    ADVANCED("Avanzado"),
-    PRO("Pro");
+import com.kevin.testapplication.R
+import androidx.annotation.StringRes
 
-    companion object {
-        fun getStringList(): List<String>{
-            return DifficultyLevel.entries.map { it.displayName }
-        }
-    }
+enum class DifficultyLevel(@StringRes val displayNameRes: Int) {
+    BEGINNER(R.string.difficulty_beginner),
+    INTERMEDIATE(R.string.difficulty_intermediate),
+    ADVANCED(R.string.difficulty_advanced),
+    PRO(R.string.difficulty_pro)
 }
-
-

@@ -8,7 +8,6 @@ import androidx.navigation.toRoute
 import com.kevin.calinexo.ui.page.ExerciseDetailScreen
 import com.kevin.calinexo.ui.page.ExerciseScreen
 import kotlinx.serialization.Serializable
-import com.kevin.calinexo.ui.component.ListPath
 import com.kevin.calinexo.ui.page.LoginScreen
 
 

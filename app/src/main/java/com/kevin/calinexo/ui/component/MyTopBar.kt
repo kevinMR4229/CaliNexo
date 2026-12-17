@@ -1,5 +1,6 @@
 package com.kevin.calinexo.ui.component
 
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
@@ -53,7 +54,7 @@ fun MyTopBar(
 
             Image(
                 painter = painterResource(data.logo),
-                contentDescription = "Logo de la app",
+                contentDescription = stringResource(R.string.app_logo_description),
                 modifier = Modifier.size(52.dp)
             )
 
@@ -78,7 +79,7 @@ fun MyTopBar(
             ){
                 Icon(
                     painter = painterResource(R.drawable.account_icon),
-                    contentDescription = "Perfil",
+                    contentDescription = stringResource(R.string.profile_icon_description),
                     tint = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.size(28.dp)
 
@@ -97,13 +98,13 @@ fun MyTopBar(
 
 @Preview
 @Composable
-fun headerPreview() {
+fun MyTopBarPreview() {
     CalinexoTheme() {
         MyTopBar(
             onClick = {},
             data = MyTopBarData(
                 logo = R.drawable.logo_mejorado,
-                nombre = "CaliNexo"
+                nombre = stringResource(R.string.app_name)
             ),
             modifier = Modifier
         )

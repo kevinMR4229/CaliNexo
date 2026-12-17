@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
 data class FilterCategoryData(
@@ -42,4 +43,15 @@ fun FilterCategory(
                 onClick()
             }
     )
+}
+
+@Preview
+@Composable
+fun FilterCategoryPreview(){
+    FilterCategory(
+        FilterCategoryData(
+            filter = "Principiante",
+            selected = true
+        ),
+        onClick = {})
 }

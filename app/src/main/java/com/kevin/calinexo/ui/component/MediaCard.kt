@@ -1,5 +1,6 @@
 package com.kevin.calinexo.ui.component
 
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -42,13 +43,13 @@ fun MediaCard(
         Image(
             modifier = Modifier.fillMaxSize(),
             painter = painterResource(data.image),
-            contentDescription = "Imagen del ejercicio",
+            contentDescription = stringResource(R.string.exercise_image_description),
             contentScale = ContentScale.Crop
         )
 
         InfoChip(
             data = InfoChipData(
-                text = "Nivel ${data.level}",
+                text = stringResource(R.string.exercise_difficulty_label, data.level),
                 textColor = MaterialTheme.colorScheme.onPrimaryContainer,
                 boxColor = data.chipColor,
                 roundedCorner = 50
@@ -68,7 +69,7 @@ fun MediaCardPreview() {
         MediaCard(
             data = MediaCardData(
                 image = R.drawable.imagen_dominadas_prueba,
-                level = "Intermedio",
+                level = stringResource(R.string.difficulty_intermediate),
                 chipColor = Color.Red
             )
         )

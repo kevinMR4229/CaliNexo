@@ -57,7 +57,7 @@ fun LoginScreen(
 
         Image(
             painter = painterResource(R.drawable.logo_mejorado),
-            contentDescription = "Logo de la app",
+            contentDescription = stringResource(R.string.app_logo_description),
             modifier = Modifier.size(120.dp)
         )
 
@@ -85,6 +85,7 @@ fun LoginScreen(
         Filters(
             FiltersData(
                 filters = state.value.options,
+                labelRes = { it },
                 selectedFilter = state.value.options.get(0),
                 onFilterSelected = {}
             )

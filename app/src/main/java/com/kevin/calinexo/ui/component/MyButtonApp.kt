@@ -1,5 +1,6 @@
 package com.kevin.calinexo.ui.component
 
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -33,7 +34,7 @@ fun MyButton(
 ) {
 
     Button(
-        onClick = {},
+        onClick = onClick,
         modifier = modifier,
         shape = RoundedCornerShape(20.dp),
         colors = ButtonDefaults.buttonColors(
@@ -47,7 +48,7 @@ fun MyButton(
         if (data.initIcon != null) {
             Icon(
                 painter = painterResource(data.initIcon),
-                contentDescription = "Icono",
+                contentDescription = stringResource(R.string.icon_description),
                 tint = MaterialTheme.colorScheme.onPrimary,
                 modifier = Modifier.size(24.dp)
             )
@@ -67,7 +68,7 @@ fun MyButton(
         if (data.endIcon != null) {
             Icon(
                 painter = painterResource(data.endIcon),
-                contentDescription = "Icono",
+                contentDescription = stringResource(R.string.icon_description),
                 tint = MaterialTheme.colorScheme.onPrimary,
                 modifier = Modifier.size(24.dp)
             )
@@ -84,7 +85,7 @@ fun MyButtonPreview() {
         MyButton(
             onClick = {},
             data = MyButtonData(
-                text = "Entrar",
+                text = stringResource(R.string.DetailScreenButtonText),
                 endIcon = R.drawable.arrow_back
             )
         )

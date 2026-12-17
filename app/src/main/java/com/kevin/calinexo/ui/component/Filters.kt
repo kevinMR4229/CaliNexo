@@ -1,5 +1,6 @@
 package com.kevin.calinexo.ui.component
 
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -10,15 +11,16 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.kevin.calinexo.model.DifficultyLevel
 
-data class FiltersData(
-    val filters: List<String>,
-    val selectedFilter: String,
-    val onFilterSelected: (String) -> Unit
+data class FiltersData<T>(
+    val filters: List<T>,
+    val labelRes: (T) -> Int,
+    val selectedFilter: T,
+    val onFilterSelected: (T) -> Unit
 )
 
 @Composable
-fun Filters(
-    data: FiltersData,
+fun <T> Filters(
+    data: FiltersData<T>,
     modifier: Modifier = Modifier
 ) {
 
@@ -29,15 +31,15 @@ fun Filters(
         )
     ) {
 
-        for (level in data.filters) {
+        for (option in data.filters) {
 
             FilterCategory(
                 data = FilterCategoryData(
-                    filter = level,
-                    selected = level.equals(data.selectedFilter)
+                    filter = stringResource(data.labelRes(option)),
+                    selected = option == data.selectedFilter
                 ),
                 onClick = {
-                    data.onFilterSelected(level)
+                    data.onFilterSelected(option)
                 }
             )
         }
@@ -50,8 +52,9 @@ fun FiltersPreview() {
 
     Filters(
         data = FiltersData(
-            filters = DifficultyLevel.getStringList(),
-            selectedFilter = DifficultyLevel.BEGINNER.displayName,
+            filters = DifficultyLevel.entries,
+            labelRes = { it.displayNameRes },
+            selectedFilter = DifficultyLevel.BEGINNER,
             onFilterSelected = {}
         )
     )

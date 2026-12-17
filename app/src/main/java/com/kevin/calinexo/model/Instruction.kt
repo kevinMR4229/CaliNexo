@@ -1,6 +1,8 @@
 package com.kevin.calinexo.model
 
+import androidx.annotation.StringRes
+
 data class Instruction(
-    val title: String,
-    val text: String
+    @StringRes val titleRes: Int,
+    @StringRes val textRes: Int
 )

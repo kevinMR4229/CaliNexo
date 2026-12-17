@@ -14,7 +14,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -45,11 +44,11 @@ fun ExerciseScreen(
     vm: ExerciseScreenVM = viewModel()
 ) {
 
-    LaunchedEffect(Unit) {
-        vm.load()
+    val state = vm.uiState.collectAsState().value
+    val visibleExercises = state.exercises.filter { exercise ->
+        exercise.difficulty == state.selectedLevel &&
+            stringResource(exercise.nameRes).contains(state.filter, ignoreCase = true)
     }
-
-    val state = vm.uiState.collectAsState()
 
 
     Column(
@@ -62,7 +61,7 @@ fun ExerciseScreen(
         MyTextField(
             data = MyTextFieldData(
                 icon = R.drawable.search,
-                text = state.value.filter,
+                text = state.filter,
                 placeHolder = stringResource(R.string.SearchBarPlaceHolder),
                 onTextChange = vm::onFilterChange
             )
@@ -91,8 +90,9 @@ fun ExerciseScreen(
 
                 Filters(
                     data = FiltersData(
-                        filters = state.value.levels,
-                        selectedFilter = state.value.selectedLevel,
+                        filters = state.levels,
+                        labelRes = { it.displayNameRes },
+                        selectedFilter = state.selectedLevel,
                         onFilterSelected = vm::onLevelSelected
                     )
                 )
@@ -111,13 +111,13 @@ fun ExerciseScreen(
             modifier = Modifier.weight(1f)
         ) {
 
-            items(state.value.exercises) { exercise ->
+            items(visibleExercises) { exercise ->
 
                 HorizontalCard(
                     onCardClick = onCardClick,
                     data = HorizontalCardData(
                         id = exercise.id,
-                        tittle = exercise.name,
+                        tittle = stringResource(exercise.nameRes),
                         subTittle = exercise.difficulty,
                         image = exercise.image,
                         subtittleColor = when (exercise.difficulty) {

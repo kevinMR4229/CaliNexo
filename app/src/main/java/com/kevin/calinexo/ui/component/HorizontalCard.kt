@@ -1,5 +1,6 @@
 package com.kevin.calinexo.ui.component
 
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -83,7 +84,7 @@ fun HorizontalCard(
             )
 
             Text(
-                text = data.subTittle.displayName,
+                text = stringResource(data.subTittle.displayNameRes),
                 color = data.subtittleColor,
                 style = MaterialTheme.typography.labelSmall
             )
@@ -99,7 +100,7 @@ fun HorizontalCardPreview() {
         HorizontalCard(
             data = HorizontalCardData(
                 id = "Push_up",
-                tittle = "Dominadas",
+                tittle = stringResource(R.string.exercise_pull_up_name),
                 subTittle = DifficultyLevel.INTERMEDIATE,
                 image = R.drawable.imagen_dominadas_prueba,
                 subtittleColor = Color.Yellow

@@ -1,5 +1,7 @@
 package com.kevin.calinexo.ui.component
 
+import androidx.compose.ui.res.stringResource
+import com.kevin.testapplication.R
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -50,7 +52,7 @@ fun InfoChip(
 
                 Icon(
                     painter = painterResource(data.icon),
-                    contentDescription = "Icono",
+                    contentDescription = stringResource(R.string.icon_description),
                     tint = data.iconColor,
                     modifier = Modifier.size(15.dp)
                 )
@@ -72,7 +74,7 @@ fun InfoChip(
 fun InfoChipPreview() {
     InfoChip(
         data = InfoChipData(
-            text = "Bíceps",
+            text = stringResource(R.string.muscle_biceps),
             textColor = MaterialTheme.colorScheme.onSurface,
             boxColor = MaterialTheme.colorScheme.surfaceContainer,
             roundedCorner = 20

@@ -14,28 +14,28 @@ object Seeder {
         Exercise(
             id = "pull_up",
             image = R.drawable.imagen_dominadas_prueba,
-            name = "Dominadas",
+            nameRes = R.string.exercise_pull_up_name,
             difficulty = DifficultyLevel.INTERMEDIATE,
 
             muscles = listOf(
                 Muscle(
-                    name = "Bíceps",
+                    nameRes = R.string.muscle_biceps,
                     effort = Effort.HIGH
                 ),
                 Muscle(
-                    name = "Core",
+                    nameRes = R.string.muscle_core,
                     effort = Effort.MEDIUM
                 )
             ),
 
             instructions = listOf(
                 Instruction(
-                    title = "Agarre y posición",
-                    text = "Sujétate de la barra con las palmas hacia arriba"
+                    titleRes = R.string.pull_up_grip_title,
+                    textRes = R.string.pull_up_grip_description
                 ),
                 Instruction(
-                    title = "Tracción completa",
-                    text = "Tira hacia arriba usando solo los brazos hasta que la barbilla sobrepase la barra"
+                    titleRes = R.string.pull_up_pull_title,
+                    textRes = R.string.pull_up_pull_description
                 )
             )
         ),
@@ -44,36 +44,36 @@ object Seeder {
         Exercise(
             id = "push_up",
             image = R.drawable.imagen_flexiones,
-            name = "Flexiones",
+            nameRes = R.string.exercise_push_up_name,
             difficulty = DifficultyLevel.BEGINNER,
 
             muscles = listOf(
                 Muscle(
-                    name = "Pecho",
+                    nameRes = R.string.muscle_chest,
                     effort = Effort.HIGH
                 ),
                 Muscle(
-                    name = "Espalda",
+                    nameRes = R.string.muscle_back,
                     effort = Effort.LOW
                 ),
                 Muscle(
-                    name = "Bíceps",
+                    nameRes = R.string.muscle_biceps,
                     effort = Effort.LOW
                 )
             ),
 
             instructions = listOf(
                 Instruction(
-                    title = "Colocacion",
-                    text = "Colocate boca abajo apollado sobre la palma de las manos y la punta de los pies. Los brazos abiertos a la anchura de los hombros"
+                    titleRes = R.string.push_up_setup_title,
+                    textRes = R.string.push_up_setup_description
                 ),
                 Instruction(
-                    title = "Bajada",
-                    text = "Flexiona los codos y baja de manera controlada con el tronco recto"
+                    titleRes = R.string.push_up_lower_title,
+                    textRes = R.string.push_up_lower_description
                 ),
                 Instruction(
-                    title = "Subida",
-                    text = "Sube de manera controlada con el tronco recto"
+                    titleRes = R.string.push_up_raise_title,
+                    textRes = R.string.push_up_raise_description
                 )
             )
         )
@@ -93,12 +93,4 @@ object Seeder {
     fun getAllExercises(): List<Exercise> {
         return exercises.stream().toList()
     }
-
-
-    fun getExercisesFilterNameLevel(filter: String, level: String): List<Exercise> {
-        return exercises.filter { exercise ->
-            exercise.name.contains(filter, ignoreCase = true) && exercise.difficulty.displayName.contains(level)
-        }
-    }
-
 }

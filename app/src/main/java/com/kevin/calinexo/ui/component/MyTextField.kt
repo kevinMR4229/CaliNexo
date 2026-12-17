@@ -62,7 +62,7 @@ fun MyTextField(
         leadingIcon = {
             Icon(
                 painter = painterResource(data.icon),
-                contentDescription = "Buscar"
+                contentDescription = stringResource(R.string.search_icon_description)
             )
         },
 

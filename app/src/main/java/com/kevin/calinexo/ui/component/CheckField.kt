@@ -1,6 +1,5 @@
 package com.kevin.calinexo.ui.component
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier

@@ -1,5 +1,6 @@
 package com.kevin.calinexo.ui.component
 
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -25,7 +26,7 @@ data class PageTitleData(
 )
 
 @Composable
-fun pageTitle(
+fun PageTitle(
     data: PageTitleData,
     modifier: Modifier = Modifier
 ) {
@@ -41,7 +42,7 @@ fun pageTitle(
 
             Icon(
                 painter = painterResource(data.arrowBack),
-                contentDescription = "Flecha atrás",
+                contentDescription = stringResource(R.string.back_arrow_description),
                 tint = MaterialTheme.colorScheme.onSurface
             )
         }
@@ -68,7 +69,7 @@ fun pageTitle(
 
             Icon(
                 painter = painterResource(data.heart),
-                contentDescription = "Corazón",
+                contentDescription = stringResource(R.string.favorite_icon_description),
                 tint = MaterialTheme.colorScheme.onSurface
             )
         }
@@ -79,9 +80,9 @@ fun pageTitle(
 @Composable
 fun PageTitlePreview() {
 
-    pageTitle(
+    PageTitle(
         data = PageTitleData(
-            pageTittle = "Dominadas",
+            pageTittle = stringResource(R.string.exercise_pull_up_name),
             arrowBack = R.drawable.arrow_back,
             heart = R.drawable.ic_favorite_border,
             onIconoIzq = {},

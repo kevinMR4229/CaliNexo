@@ -1,5 +1,7 @@
 package com.kevin.calinexo.ui.component
 
+import androidx.compose.ui.res.stringResource
+import com.kevin.testapplication.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -91,8 +93,8 @@ fun InstructionStepCardPreview() {
         InstructionStepCard(
             data = InstructionStepCardData(
                 stepNumber = 1,
-                title = "Agarre y posición",
-                description = "Sujétate de la barra manteniendo una posición estable."
+                title = stringResource(R.string.pull_up_grip_title),
+                description = stringResource(R.string.pull_up_grip_preview_description)
             )
         )
     }
